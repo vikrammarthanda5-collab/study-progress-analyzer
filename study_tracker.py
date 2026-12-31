@@ -1,3 +1,4 @@
+from storage import save_study_session, load_study_sessions
 
 study_sessions = []
 
@@ -28,7 +29,6 @@ def validate_session(date, subject, topic, hours):
 
 
 def add_study_session(date, subject, topic, hours):
-    global study_sessions
 
     is_valid, result = validate_session(
         date, subject, topic, hours
@@ -38,8 +38,14 @@ def add_study_session(date, subject, topic, hours):
         print(result)
         return
 
-    session_id = len(study_sessions) + 1
+    study_sessions = load_study_sessions()
 
+    if not study_sessions:
+        session_id = 1
+    else:
+        session_id = max(
+            session["session_id"] for session in study_sessions
+        ) + 1
 
     session = {
         "session_id": session_id,
@@ -49,12 +55,15 @@ def add_study_session(date, subject, topic, hours):
         "hours": result
     }
 
-    study_sessions.append(session)
+    save_study_session(session)
 
     print("Study session added successfully!")
 
 
 def view_study_sessions():
+
+    study_sessions = load_study_sessions()
+
     if not study_sessions:
         print("No study sessions available.")
         return
@@ -68,10 +77,3 @@ def view_study_sessions():
         print(f"Hours: {session['hours']}")
 
 
-add_study_session("2026-12-29", "Mathematics", "Probability", 2.5)
-
-add_study_session("2026-12-30", "Python", "Dictionaries", 1.5)
-
-add_study_session("2026-12-31", "Mathematics", "Calculus", -3)
-
-view_study_sessions()
