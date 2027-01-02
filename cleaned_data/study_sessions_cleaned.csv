@@ -1,0 +1,8 @@
+session_id,date,subject,topic,hours
+1,2026-08-01,Maths,Prob,3.0
+2,2026-08-01,Maths,Probability,2.0
+3,2026-08-02,Maths,Probability,3.0
+4,2026-08-03,Maths,Calculus,5.0
+5,2026-08-04,Python,Functions,1.0
+6,2026-08-05,Python,OOP,4.0
+7,2020-09-22,Python,Functions,2.0
